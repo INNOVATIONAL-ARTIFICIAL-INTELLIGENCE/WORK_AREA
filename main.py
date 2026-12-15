@@ -1,11 +1,12 @@
 
 # main.py
 # WORK_AREA PRIVATE READER
-# VERSION 2.0
+# VERSION 3.0 - ENCRYPTED DATA ONLY
 
 import os
-import hmac
+import re
 import json
+import hmac
 import base64
 import hashlib
 import urllib.request
@@ -13,364 +14,156 @@ import urllib.error
 
 from urllib.parse import quote
 
-from fastapi import (
-    FastAPI,
-    HTTPException,
-    Depends,
-    Query
-)
-
-from fastapi.security import (
-    HTTPBearer,
-    HTTPAuthorizationCredentials
-)
-
-from pydantic import BaseModel, Field
-
-from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.exceptions import InvalidTag
-
-
-# ==================================================
-# CONFIGURATION
-# ==================================================
+from fastapi import FastAPI, HTTPException, Depends, Query
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 OWNER = "INNOVATIONAL-ARTIFICIAL-INTELLIGENCE"
 REPO = "WORK_AREA"
 BRANCH = "main"
 
 API_TOKEN = os.environ.get("READER_API_TOKEN", "")
-
-GITHUB_API = (
-    f"https://api.github.com/repos/{OWNER}/{REPO}"
-)
+GITHUB_API = f"https://api.github.com/repos/{OWNER}/{REPO}"
 
 MAX_FILE_SIZE = 20 * 1024 * 1024
 MAX_CHUNK_SIZE = 2048
-MAX_TEXT_SIZE = 500_000
 
 app = FastAPI(
-    title="WORK_AREA Private Reader",
-    version="2.0",
-    docs_url=None,
-    redoc_url=None,
+    title="WORK_AREA Encrypted Reader",
+    version="3.0",
     openapi_url="/openapi.json"
 )
 
 bearer = HTTPBearer()
 
 
-# ==================================================
-# AUTHENTICATION
-# ==================================================
-
-def verify_token(
+def authenticate(
     credentials: HTTPAuthorizationCredentials = Depends(bearer)
 ):
     if not API_TOKEN:
-        raise HTTPException(
-            status_code=503,
-            detail="API token not configured"
-        )
+        raise HTTPException(503, "API token not configured")
 
     if not hmac.compare_digest(
-        credentials.credentials,
-        API_TOKEN
+        credentials.credentials, API_TOKEN
     ):
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid API token"
-        )
+        raise HTTPException(401, "Invalid API token")
 
-
-# ==================================================
-# FILE VALIDATION
-# ==================================================
 
 def validate_filename(filename):
-
     if (
         not filename
         or filename.startswith("/")
         or "\\" in filename
         or "\x00" in filename
-        or any(
-            part in ("", ".", "..")
-            for part in filename.split("/")
-        )
+        or any(p in ("", ".", "..") for p in filename.split("/"))
     ):
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid filename"
-        )
+        raise HTTPException(400, "Invalid filename")
 
     return filename
 
 
-# ==================================================
-# HTTP REQUEST
-# ==================================================
-
-def http_get(url, limit, github_api=False):
-
-    headers = {
-        "User-Agent": "WORK_AREA_Private_Reader/2.0"
-    }
+def request_bytes(url, limit, github_api=False):
+    headers = {"User-Agent": "WORK_AREA-Reader/3.0"}
 
     if github_api:
         headers["Accept"] = "application/vnd.github+json"
 
-    request = urllib.request.Request(
-        url,
-        headers=headers
-    )
+    req = urllib.request.Request(url, headers=headers)
 
     try:
-        with urllib.request.urlopen(
-            request,
-            timeout=30
-        ) as response:
-
+        with urllib.request.urlopen(req, timeout=30) as response:
             data = response.read(limit + 1)
 
         if len(data) > limit:
-            raise HTTPException(
-                status_code=413,
-                detail="Response too large"
-            )
+            raise HTTPException(413, "File too large")
 
         return data
 
-    except urllib.error.HTTPError as error:
-
-        if error.code == 404:
-            raise HTTPException(
-                status_code=404,
-                detail="GitHub file not found"
-            )
-
-        raise HTTPException(
-            status_code=502,
-            detail=f"GitHub HTTP error: {error.code}"
-        )
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise HTTPException(404, "GitHub file not found")
+        raise HTTPException(502, f"GitHub HTTP error: {e.code}")
 
     except urllib.error.URLError:
-        raise HTTPException(
-            status_code=502,
-            detail="GitHub connection failed"
-        )
+        raise HTTPException(502, "GitHub connection failed")
 
 
-def github_json(url, limit=2 * 1024 * 1024):
-
+def github_json(url):
     try:
         return json.loads(
-            http_get(url, limit, github_api=True)
+            request_bytes(url, 10 * 1024 * 1024, True)
         )
-
     except (ValueError, KeyError, TypeError):
-        raise HTTPException(
-            status_code=502,
-            detail="Invalid GitHub response"
-        )
+        raise HTTPException(502, "Invalid GitHub response")
 
 
-# ==================================================
-# REPOSITORY SNAPSHOT
-# ==================================================
-
-def get_repository_snapshot():
-
-    branch_data = github_json(
+def current_commit():
+    data = github_json(
         f"{GITHUB_API}/branches/{BRANCH}"
     )
-
-    commit_sha = branch_data["commit"]["sha"]
-
-    commit_data = github_json(
-        f"{GITHUB_API}/git/commits/{commit_sha}"
-    )
-
-    tree_sha = commit_data["tree"]["sha"]
-
-    tree_data = github_json(
-        f"{GITHUB_API}/git/trees/{tree_sha}?recursive=1",
-        10 * 1024 * 1024
-    )
-
-    if tree_data.get("truncated"):
-        raise HTTPException(
-            status_code=502,
-            detail="Repository tree truncated"
-        )
-
-    files = [
-        item["path"]
-        for item in tree_data.get("tree", [])
-        if item.get("type") == "blob"
-    ]
-
-    return commit_sha, files
+    return data["commit"]["sha"]
 
 
-# ==================================================
-# FETCH FILE FROM PINNED COMMIT
-# ==================================================
+def fetch_file(filename, commit):
+    validate_filename(filename)
 
-def fetch_file(filename):
-
-    filename = validate_filename(filename)
-
-    commit_sha, files = get_repository_snapshot()
-
-    if filename not in files:
-        raise HTTPException(
-            status_code=404,
-            detail="File not found in WORK_AREA"
-        )
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise HTTPException(400, "Invalid commit SHA")
 
     url = (
-        f"https://raw.githubusercontent.com/"
-        f"{OWNER}/{REPO}/{commit_sha}/"
+        "https://raw.githubusercontent.com/"
+        f"{OWNER}/{REPO}/{commit}/"
         f"{quote(filename, safe='/')}"
     )
 
-    data = http_get(url, MAX_FILE_SIZE)
+    return request_bytes(url, MAX_FILE_SIZE)
 
-    return data, commit_sha
-
-
-# ==================================================
-# ENCRYPTION KEY
-# ==================================================
-
-def create_key(password, salt):
-
-    kdf = PBKDF2HMAC(
-        algorithm=hashes.SHA256(),
-        length=32,
-        salt=salt,
-        iterations=600000
-    )
-
-    return kdf.derive(password.encode("utf-8"))
-
-
-# ==================================================
-# AES-256-GCM DECRYPTION
-# ==================================================
-
-def decrypt_data(file_data, password):
-
-    try:
-        encrypted = base64.b64decode(
-            file_data,
-            validate=True
-        )
-    except (ValueError, base64.binascii.Error):
-        raise HTTPException(
-            status_code=422,
-            detail="Invalid Base64 encrypted file"
-        )
-
-    if len(encrypted) < 48 or encrypted[:4] != b"ENC1":
-        raise HTTPException(
-            status_code=422,
-            detail="Invalid ENC1 file format"
-        )
-
-    salt = encrypted[4:20]
-    nonce = encrypted[20:32]
-    ciphertext = encrypted[32:]
-
-    key = create_key(password, salt)
-
-    try:
-        aes = AESGCM(key)
-
-        plaintext = aes.decrypt(
-            nonce,
-            ciphertext,
-            None
-        )
-
-    except InvalidTag:
-        raise HTTPException(
-            status_code=422,
-            detail="Wrong password or corrupted file"
-        )
-
-    return plaintext
-
-
-# ==================================================
-# REQUEST MODEL
-# ==================================================
-
-class DecryptRequest(BaseModel):
-
-    filename: str = Field(
-        default="C2.txt",
-        min_length=1,
-        max_length=255
-    )
-
-    password: str = Field(
-        min_length=1,
-        max_length=1024
-    )
-
-
-# ==================================================
-# HOME
-# ==================================================
 
 @app.get("/")
 def home():
-
     return {
-        "service": "WORK_AREA Private Reader",
-        "version": "2.0",
-        "status": "online"
+        "service": "WORK_AREA Encrypted Reader",
+        "version": "3.0",
+        "status": "online",
+        "decryption": False
     }
 
 
-# ==================================================
-# LIST FILES
-# ==================================================
-
 @app.get("/files")
-def list_files(
-    _: None = Depends(verify_token)
-):
+def files(_: None = Depends(authenticate)):
+    commit = current_commit()
 
-    commit_sha, files = get_repository_snapshot()
+    data = github_json(
+        f"{GITHUB_API}/git/trees/{commit}?recursive=1"
+    )
+
+    if data.get("truncated"):
+        raise HTTPException(502, "Repository tree truncated")
+
+    names = [
+        item["path"]
+        for item in data.get("tree", [])
+        if item.get("type") == "blob"
+    ]
 
     return {
         "repository": f"{OWNER}/{REPO}",
-        "commit": commit_sha,
-        "total_files": len(files),
-        "files": files
+        "commit": commit,
+        "total_files": len(names),
+        "files": names
     }
 
-
-# ==================================================
-# FILE METADATA
-# ==================================================
 
 @app.get("/meta/{filename:path}")
 def metadata(
     filename: str,
-    _: None = Depends(verify_token)
+    _: None = Depends(authenticate)
 ):
-
-    data, commit_sha = fetch_file(filename)
+    commit = current_commit()
+    data = fetch_file(filename, commit)
 
     return {
         "filename": filename,
-        "commit": commit_sha,
+        "commit": commit,
         "total_bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "chunk_size": MAX_CHUNK_SIZE,
@@ -380,88 +173,27 @@ def metadata(
     }
 
 
-# ==================================================
-# DOWNLOAD CHUNKS
-# ==================================================
-
 @app.get("/chunk/{filename:path}")
-def get_chunk(
+def chunk(
     filename: str,
+    commit: str,
     offset: int = Query(ge=0),
-    length: int = Query(
-        default=2048,
-        ge=1,
-        le=MAX_CHUNK_SIZE
-    ),
-    _: None = Depends(verify_token)
+    length: int = Query(default=2048, ge=1, le=MAX_CHUNK_SIZE),
+    _: None = Depends(authenticate)
 ):
-
-    data, commit_sha = fetch_file(filename)
+    data = fetch_file(filename, commit)
 
     if offset >= len(data):
-        raise HTTPException(
-            status_code=416,
-            detail="Offset outside file"
-        )
+        raise HTTPException(416, "Offset outside file")
 
-    chunk = data[offset:offset + length]
+    part = data[offset:offset + length]
 
     return {
         "filename": filename,
-        "commit": commit_sha,
+        "commit": commit,
         "offset": offset,
-        "length": len(chunk),
+        "length": len(part),
         "total_bytes": len(data),
-        "chunk_sha256": hashlib.sha256(
-            chunk
-        ).hexdigest(),
-        "data_base64": base64.b64encode(
-            chunk
-        ).decode("ascii")
-    }
-
-
-# ==================================================
-# DECRYPT FILE
-# ==================================================
-
-@app.post("/decrypt")
-def decrypt_file(
-    request: DecryptRequest,
-    _: None = Depends(verify_token)
-):
-
-    encrypted_data, commit_sha = fetch_file(
-        request.filename
-    )
-
-    plaintext = decrypt_data(
-        encrypted_data,
-        request.password
-    )
-
-    if len(plaintext) > MAX_TEXT_SIZE:
-        raise HTTPException(
-            status_code=413,
-            detail="Decrypted text exceeds 500 KB limit"
-        )
-
-    try:
-        text = plaintext.decode("utf-8")
-
-    except UnicodeDecodeError:
-        raise HTTPException(
-            status_code=422,
-            detail="Decrypted data is not UTF-8 text"
-        )
-
-    return {
-        "filename": request.filename,
-        "commit": commit_sha,
-        "status": "decryption_successful",
-        "total_bytes": len(plaintext),
-        "sha256": hashlib.sha256(
-            plaintext
-        ).hexdigest(),
-        "text": text
+        "chunk_sha256": hashlib.sha256(part).hexdigest(),
+        "data_base64": base64.b64encode(part).decode("ascii")
     }
