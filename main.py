@@ -1,37 +1,121 @@
 
-import urllib.request
+# main.py
+# WORK_AREA PRIVATE READER v1.0
+
+import os
+import hmac
 import hashlib
 import base64
+import urllib.request
+import urllib.error
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import JSONResponse
+from pathlib import PurePosixPath
+from urllib.parse import quote
 
-app = FastAPI(title="Private Document Reader")
+from fastapi import FastAPI, HTTPException, Depends, Header, Query
 
-SOURCE_URL = (
-    "https://raw.githubusercontent.com/"
-    "INNOVATIONAL-ARTIFICIAL-INTELLIGENCE/"
-    "WORK_AREA/refs/heads/main/C1.md"
+app = FastAPI(
+    title="WORK_AREA Private Reader",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None
 )
 
-MAX_FILE_SIZE = 10 * 1024 * 1024
-CHUNK_SIZE = 2048
+OWNER = "INNOVATIONAL-ARTIFICIAL-INTELLIGENCE"
+REPO = "WORK_AREA"
+BRANCH = "main"
+
+API_TOKEN = os.environ.get("READER_API_TOKEN", "")
+MAX_FILE_SIZE = 20 * 1024 * 1024
+MAX_CHUNK_SIZE = 2048
+
+GITHUB_API = (
+    f"https://api.github.com/repos/{OWNER}/{REPO}"
+)
+
+RAW_BASE = (
+    f"https://raw.githubusercontent.com/"
+    f"{OWNER}/{REPO}/refs/heads/{BRANCH}/"
+)
 
 
-def fetch_file():
+def verify_token(authorization: str = Header(default="")):
+    if not API_TOKEN:
+        raise HTTPException(503, "Server token not configured")
+
+    expected = "Bearer " + API_TOKEN
+
+    if not hmac.compare_digest(authorization, expected):
+        raise HTTPException(401, "Invalid API token")
+
+
+def validate_filename(filename: str):
+    path = PurePosixPath(filename)
+
+    if (
+        not filename
+        or path.is_absolute()
+        or "\\" in filename
+        or any(part in ("", ".", "..") for part in filename.split("/"))
+    ):
+        raise HTTPException(400, "Invalid filename")
+
+    return filename
+
+
+def github_get(url: str, limit: int):
     request = urllib.request.Request(
-        SOURCE_URL,
-        headers={"User-Agent": "PrivateDocumentReader/1.0"}
+        url,
+        headers={
+            "User-Agent": "WORK-AREA-Private-Reader/1.0",
+            "Accept": "application/vnd.github+json"
+        }
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise HTTPException(502, "GitHub download failed")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = response.read(limit + 1)
 
-        data = response.read(MAX_FILE_SIZE + 1)
+        if len(data) > limit:
+            raise HTTPException(413, "Response too large")
 
-    if len(data) > MAX_FILE_SIZE:
-        raise HTTPException(413, "File too large")
+        return data
+
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise HTTPException(404, "GitHub resource not found")
+        raise HTTPException(502, f"GitHub HTTP error: {e.code}")
+
+    except urllib.error.URLError:
+        raise HTTPException(502, "Cannot connect to GitHub")
+
+
+def get_repository_files():
+    url = f"{GITHUB_API}/git/trees/{BRANCH}?recursive=1"
+
+    import json
+    data = json.loads(github_get(url, 5 * 1024 * 1024))
+
+    if data.get("truncated"):
+        raise HTTPException(502, "GitHub tree response truncated")
+
+    return [
+        item["path"]
+        for item in data.get("tree", [])
+        if item.get("type") == "blob"
+    ]
+
+
+def fetch_file(filename: str):
+    filename = validate_filename(filename)
+
+    # Confirm that the file belongs to this repository.
+    if filename not in get_repository_files():
+        raise HTTPException(404, "File not found in WORK_AREA")
+
+    url = RAW_BASE + quote(filename, safe="/")
+
+    data = github_get(url, MAX_FILE_SIZE)
 
     return data
 
@@ -39,55 +123,58 @@ def fetch_file():
 @app.get("/")
 def home():
     return {
-        "service": "Private Document Reader",
-        "status": "online",
-        "endpoints": ["/meta", "/chunk"]
+        "service": "WORK_AREA Private Reader",
+        "version": "1.0",
+        "status": "online"
     }
 
 
-@app.get("/meta")
-def metadata():
-    try:
-        data = fetch_file()
-
-        return {
-            "status": "success",
-            "filename": "C1.md",
-            "total_bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
-            "chunk_size": CHUNK_SIZE,
-            "total_chunks": (
-                len(data) + CHUNK_SIZE - 1
-            ) // CHUNK_SIZE
-        }
-
-    except Exception as e:
-        raise HTTPException(502, str(e))
+@app.get("/files")
+def list_files(_: None = Depends(verify_token)):
+    return {
+        "repository": f"{OWNER}/{REPO}",
+        "branch": BRANCH,
+        "files": get_repository_files()
+    }
 
 
-@app.get("/chunk")
-def get_chunk(
-    offset: int = Query(ge=0),
-    length: int = Query(default=2048, ge=1, le=2048)
+@app.get("/meta/{filename:path}")
+def metadata(
+    filename: str,
+    _: None = Depends(verify_token)
 ):
-    try:
-        data = fetch_file()
+    data = fetch_file(filename)
 
-        if offset >= len(data):
-            raise HTTPException(416, "Offset outside file")
+    return {
+        "filename": filename,
+        "total_bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "chunk_size": MAX_CHUNK_SIZE,
+        "total_chunks": (
+            len(data) + MAX_CHUNK_SIZE - 1
+        ) // MAX_CHUNK_SIZE
+    }
 
-        chunk = data[offset:offset + length]
 
-        return {
-            "offset": offset,
-            "length": len(chunk),
-            "total_bytes": len(data),
-            "sha256": hashlib.sha256(chunk).hexdigest(),
-            "data_base64": base64.b64encode(chunk).decode("ascii")
-        }
+@app.get("/chunk/{filename:path}")
+def get_chunk(
+    filename: str,
+    offset: int = Query(ge=0),
+    length: int = Query(default=2048, ge=1, le=MAX_CHUNK_SIZE),
+    _: None = Depends(verify_token)
+):
+    data = fetch_file(filename)
 
-    except HTTPException:
-        raise
+    if offset >= len(data):
+        raise HTTPException(416, "Offset outside file")
 
-    except Exception as e:
-        raise HTTPException(502, str(e))
+    chunk = data[offset:offset + length]
+
+    return {
+        "filename": filename,
+        "offset": offset,
+        "length": len(chunk),
+        "total_bytes": len(data),
+        "chunk_sha256": hashlib.sha256(chunk).hexdigest(),
+        "data_base64": base64.b64encode(chunk).decode("ascii")
+    }
