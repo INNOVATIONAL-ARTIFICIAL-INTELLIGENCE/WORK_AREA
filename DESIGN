@@ -1,0 +1,1929 @@
+
+========================================
+FILE: src\app\globals.css
+========================================
+SIZE: 13391 characters
+@import "tailwindcss";
+
+:root {
+  --black: #101010;
+  --dark: #171717;
+  --gold: #c9a45c;
+  --gold-light: #dfc48d;
+  --white: #ffffff;
+  --cream: #f7f6f2;
+  --gray: #777777;
+  --border: #e8e5de;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* HEADER */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.header-inner {
+  width: min(1400px, 92%);
+  min-height: 100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  border-radius: 2px;
+}
+
+.logo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.logo-copy strong {
+  font-size: 23px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.logo-copy strong span {
+  color: var(--gold);
+}
+
+.logo-copy small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.desktop-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  transition: color .25s ease;
+}
+
+.desktop-nav a:hover {
+  color: var(--gold);
+}
+
+.header-cta {
+  background: var(--black);
+  color: white;
+  padding: 16px 21px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  transition: background .25s ease;
+}
+
+.header-cta:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 53px;
+  padding: 0 25px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all .3s ease;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.button-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.button-outline {
+  border: 1px solid rgba(255,255,255,.55);
+  color: white;
+}
+
+.button-outline:hover {
+  background: white;
+  color: black;
+}
+
+.button-dark {
+  background: var(--black);
+  color: white;
+}
+
+.button-dark:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  background: var(--black);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  padding: 75px max(5%, calc((100% - 1300px)/2));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  padding: 35px 0;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 5.2vw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 0 0 28px;
+}
+
+.hero h1 em,
+.intro-section h2 em,
+.services-heading h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero-content > p {
+  max-width: 480px;
+  color: #b8b8b8;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-caption {
+  margin-top: 85px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.hero-visual {
+  position: relative;
+  height: 510px;
+  width: 100%;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: rgba(201,164,92,.09);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.hero-product-label {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  z-index: 2;
+  color: var(--gold);
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+.hero-number {
+  position: absolute;
+  right: 5%;
+  bottom: 25px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.intro-section {
+  max-width: 1200px;
+  width: 90%;
+  margin: auto;
+  padding: 125px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.eyebrow-dark {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.intro-section h2,
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.intro-right p {
+  color: #666;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+.text-link {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gold);
+  transition: color .25s;
+}
+
+.text-link:hover {
+  color: var(--gold);
+}
+
+/* FEATURED PRODUCT */
+
+.featured-section {
+  background: var(--cream);
+  padding: 105px 5%;
+}
+
+.section-heading {
+  max-width: 1200px;
+  margin: 0 auto 65px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+}
+
+.featured-product {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: white;
+}
+
+.featured-image {
+  position: relative;
+  min-height: 500px;
+  background: #f0eee9;
+}
+
+.featured-info {
+  padding: 65px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.product-category {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.featured-info h3 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.featured-info p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.featured-info ul {
+  padding: 0;
+  list-style: none;
+  margin: 20px 0 30px;
+}
+
+.featured-info li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: #555;
+  font-size: 13px;
+}
+
+.featured-info li::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 12px;
+}
+
+/* SERVICES */
+
+.services-section {
+  background: var(--black);
+  color: white;
+  padding: 115px 5%;
+}
+
+.services-heading {
+  max-width: 1200px;
+  margin: auto auto 65px;
+}
+
+.services-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.services-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #383838;
+  border-bottom: 1px solid #383838;
+}
+
+.service-card {
+  padding: 45px 35px;
+  border-right: 1px solid #383838;
+  transition: background .3s;
+}
+
+.service-card:last-child {
+  border-right: 0;
+}
+
+.service-card:hover {
+  background: #1d1d1d;
+}
+
+.service-card > span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.service-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 30px 0 15px;
+}
+
+.service-card p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.9;
+  min-height: 75px;
+}
+
+.service-card a {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+/* CONTACT BANNER */
+
+.contact-banner {
+  padding: 110px 20px;
+  text-align: center;
+  background: #f5f2eb;
+}
+
+.contact-banner h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.contact-banner p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #101010;
+  color: white;
+  padding: 75px 5% 25px;
+}
+
+.footer-main {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 80px;
+  padding-bottom: 65px;
+}
+
+.footer-brand p {
+  max-width: 350px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer-column h3 {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 0 0 10px;
+}
+
+.footer-column a,
+.footer-column p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.footer-column a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  max-width: 1250px;
+  margin: auto;
+  padding-top: 25px;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #888;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .header-inner {
+    gap: 15px;
+  }
+
+  .desktop-nav {
+    gap: 16px;
+  }
+
+  .desktop-nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .intro-section {
+    gap: 50px;
+  }
+
+  .featured-info {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    width: 92%;
+    min-height: 85px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    font-size: 25px;
+  }
+
+  .logo-copy strong {
+    font-size: 19px;
+  }
+
+  .logo-copy small {
+    font-size: 7px;
+  }
+
+  .desktop-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 0 15px;
+    gap: 25px;
+  }
+
+  .desktop-nav a {
+    white-space: nowrap;
+  }
+
+  .header-cta {
+    padding: 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7% 55px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-content > p {
+    font-size: 14px;
+  }
+
+  .hero-visual {
+    height: 350px;
+  }
+
+  .hero-caption {
+    margin-top: 40px;
+  }
+
+  .intro-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 80px 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .featured-section {
+    padding: 75px 5%;
+  }
+
+  .featured-product {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-image {
+    min-height: 350px;
+  }
+
+  .featured-info {
+    padding: 40px 25px;
+  }
+
+  .featured-info h3 {
+    font-size: 34px;
+  }
+
+  .services-section {
+    padding: 80px 6%;
+  }
+
+  .services-heading h2 {
+    font-size: 46px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    border-right: 0;
+    border-bottom: 1px solid #383838;
+    padding: 35px 15px;
+  }
+
+  .service-card:last-child {
+    border-bottom: 0;
+  }
+
+  .service-card p {
+    min-height: 0;
+  }
+
+  .contact-banner {
+    padding: 80px 20px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button {
+    width: 100%;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================
+   KIRBY SKG HOMEPAGE - PART 4
+========================================== */
+
+.hero-product-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,.13),
+    rgba(201,164,92,.08),
+    transparent 70%
+  );
+}
+
+.hero-product-image {
+  object-fit: contain;
+  padding: 15px;
+  filter: drop-shadow(0 20px 35px rgba(0,0,0,.25));
+}
+
+.featured-product-image {
+  object-fit: contain;
+  padding: 30px;
+}
+
+.featured-image-tag {
+  position: absolute;
+  z-index: 2;
+  left: 25px;
+  top: 25px;
+  padding: 10px 14px;
+  background: var(--black);
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.benefits-section {
+  padding: 110px 5%;
+  background: white;
+}
+
+.benefits-heading {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+
+.benefits-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 25px;
+}
+
+.benefits-heading > p {
+  max-width: 550px;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.benefits-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.benefit-card {
+  padding: 40px 30px;
+  border-right: 1px solid var(--border);
+}
+
+.benefit-card:last-child {
+  border-right: 0;
+}
+
+.benefit-number {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.benefit-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 25px 0 15px;
+}
+
+.benefit-card p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+@media (max-width: 760px) {
+  .hero-product-image {
+    padding: 5px;
+  }
+
+  .hero-product-glow {
+    width: 280px;
+    height: 280px;
+  }
+
+  .benefits-section {
+    padding: 75px 6%;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-card {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 30px 10px;
+  }
+
+  .benefit-card:last-child {
+    border-bottom: 0;
+  }
+}
+
+
+========================================
+FILE: src\app\page.tsx
+========================================
+SIZE: 8180 characters
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Αρχική | Kirby SKG",
+  description:
+    "Kirby SKG Θεσσαλονίκη. Ανακαλύψτε τα συστήματα καθαρισμού Kirby, τις υπηρεσίες, τα ανταλλακτικά και την τεχνική υποστήριξη.",
+};
+
+const benefits = [
+  {
+    number: "01",
+    title: "Προσωπική παρουσίαση",
+    description:
+      "Γνωρίστε τις δυνατότητες των συστημάτων Kirby μέσα από προσωπική ενημέρωση.",
+  },
+  {
+    number: "02",
+    title: "Εξειδικευμένη υποστήριξη",
+    description:
+      "Ενημερωθείτε για τη σωστή χρήση, τη φροντίδα και τη συντήρηση του εξοπλισμού σας.",
+  },
+  {
+    number: "03",
+    title: "Ανταλλακτικά & εξαρτήματα",
+    description:
+      "Επικοινωνήστε μαζί μας για διαθέσιμα ανταλλακτικά, αναλώσιμα και συμβατά εξαρτήματα.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main>
+
+      {/* HERO */}
+
+      <section className="hero">
+
+        <div className="hero-content">
+
+          <span className="eyebrow">
+            KIRBY SKG · THESSALONIKI
+          </span>
+
+          <h1>
+            Η φροντίδα
+            <br />
+            του σπιτιού
+            <br />
+            <em>σε άλλη διάσταση.</em>
+          </h1>
+
+          <p>
+            Ανακαλύψτε την εμπειρία Kirby.
+            Ολοκληρωμένα συστήματα καθαρισμού,
+            εξαρτήματα, αναλώσιμα και προσωπική
+            εξυπηρέτηση από την Kirby SKG.
+          </p>
+
+          <div className="hero-actions">
+
+            <Link href="/products" className="button button-gold">
+              ΑΝΑΚΑΛΥΨΤΕ ΤΑ ΠΡΟΪΟΝΤΑ ↗
+            </Link>
+
+            <Link href="/contact" className="button button-outline">
+              ΚΛΕΙΣΤΕ ΕΠΙΔΕΙΞΗ
+            </Link>
+
+          </div>
+
+          <div className="hero-caption">
+            EXPERIENCE THE KIRBY DIFFERENCE
+          </div>
+
+        </div>
+
+        <div className="hero-visual">
+
+          <div className="hero-product-glow" />
+
+          <Image
+            src="/images/products/kirby-avalir-platinum.jpg"
+            alt="Σύστημα καθαρισμού Kirby Avalir Platinum"
+            fill
+            priority
+            sizes="(max-width: 760px) 90vw, 45vw"
+            className="hero-product-image"
+          />
+
+          <div className="hero-product-label">
+            KIRBY
+            <br />
+            AVALIR PLATINUM
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* INTRODUCTION */}
+
+      <section className="intro-section">
+
+        <div className="intro-left">
+
+          <span className="eyebrow-dark">
+            WELCOME TO KIRBY SKG
+          </span>
+
+          <h2>
+            Περισσότερα από
+            <br />
+            έναν απλό
+            <br />
+            <em>καθαρισμό.</em>
+          </h2>
+
+        </div>
+
+        <div className="intro-right">
+
+          <p>
+            Στην Kirby SKG πιστεύουμε ότι η φροντίδα
+            του σπιτιού χρειάζεται σωστή ενημέρωση,
+            αξιόπιστο εξοπλισμό και ουσιαστική
+            υποστήριξη.
+          </p>
+
+          <p>
+            Σας παρουσιάζουμε τα συστήματα Kirby,
+            σας ενημερώνουμε για τις δυνατότητές τους
+            και σας βοηθάμε να επιλέξετε λύσεις
+            σύμφωνα με τις ανάγκες σας.
+          </p>
+
+          <Link href="/about" className="text-link">
+            ΓΝΩΡΙΣΤΕ ΤΗΝ ΕΤΑΙΡΕΙΑ ↗
+          </Link>
+
+        </div>
+
+      </section>
+
+      {/* FEATURED PRODUCT */}
+
+      <section className="featured-section">
+
+        <div className="section-heading">
+
+          <div>
+            <span className="eyebrow-dark">
+              DISCOVER THE KIRBY COLLECTION
+            </span>
+
+            <h2>
+              Η τεχνολογία
+              <br />
+              Kirby.
+            </h2>
+          </div>
+
+          <Link href="/products" className="text-link">
+            ΟΛΑ ΤΑ ΠΡΟΪΟΝΤΑ ↗
+          </Link>
+
+        </div>
+
+        <div className="featured-product">
+
+          <div className="featured-image">
+
+            <Image
+              src="/images/products/kirby-avalir-platinum.jpg"
+              alt="Kirby Avalir Platinum"
+              fill
+              sizes="(max-width: 760px) 100vw, 50vw"
+              className="featured-product-image"
+            />
+
+            <span className="featured-image-tag">
+              KIRBY ORIGINAL
+            </span>
+
+          </div>
+
+          <div className="featured-info">
+
+            <span className="product-category">
+              PREMIUM CLEANING SYSTEM
+            </span>
+
+            <h3>
+              Kirby Avalir Platinum
+            </h3>
+
+            <p>
+              Ένα πολυχρηστικό σύστημα καθαρισμού
+              σχεδιασμένο για διαφορετικές ανάγκες
+              φροντίδας του σπιτιού.
+            </p>
+
+            <ul>
+              <li>Πολυχρηστική χρήση</li>
+              <li>Εξειδικευμένα εξαρτήματα</li>
+              <li>Λύσεις για διαφορετικές επιφάνειες</li>
+              <li>Προσωπική παρουσίαση προϊόντος</li>
+            </ul>
+
+            <Link
+              href="/products/kirby-avalir-platinum"
+              className="button button-dark"
+            >
+              ΑΝΑΛΥΤΙΚΗ ΠΑΡΟΥΣΙΑΣΗ ↗
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* BENEFITS */}
+
+      <section className="benefits-section">
+
+        <div className="benefits-heading">
+
+          <span className="eyebrow-dark">
+            THE KIRBY SKG EXPERIENCE
+          </span>
+
+          <h2>
+            Η εξυπηρέτηση
+            <br />
+            κάνει τη διαφορά.
+          </h2>
+
+          <p>
+            Η σχέση μας μαζί σας δεν σταματά στην επιλογή
+            ενός προϊόντος. Είμαστε εδώ για ενημέρωση,
+            καθοδήγηση και υποστήριξη.
+          </p>
+
+        </div>
+
+        <div className="benefits-grid">
+
+          {benefits.map((benefit) => (
+            <article className="benefit-card" key={benefit.number}>
+
+              <span className="benefit-number">
+                {benefit.number}
+              </span>
+
+              <h3>{benefit.title}</h3>
+
+              <p>{benefit.description}</p>
+
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* SERVICES */}
+
+      <section className="services-section">
+
+        <div className="services-heading">
+
+          <span className="eyebrow">
+            OUR SERVICES
+          </span>
+
+          <h2>
+            Δίπλα σας
+            <br />
+            σε κάθε <em>βήμα.</em>
+          </h2>
+
+        </div>
+
+        <div className="services-grid">
+
+          <article className="service-card">
+
+            <span>01 / PRESENTATION</span>
+
+            <h3>Προσωπική επίδειξη</h3>
+
+            <p>
+              Ενημερωθείτε για τις λειτουργίες
+              και τις δυνατότητες των συστημάτων Kirby.
+            </p>
+
+            <Link href="/contact">
+              ΚΛΕΙΣΤΕ ΕΠΙΔΕΙΞΗ ↗
+            </Link>
+
+          </article>
+
+          <article className="service-card">
+
+            <span>02 / SUPPORT</span>
+
+            <h3>Τεχνική υποστήριξη</h3>
+
+            <p>
+              Επικοινωνήστε μαζί μας για θέματα
+              συντήρησης, επισκευής και τεχνικής
+              καθοδήγησης.
+            </p>
+
+            <Link href="/services">
+              ΠΕΡΙΣΣΟΤΕΡΑ ↗
+            </Link>
+
+          </article>
+
+          <article className="service-card">
+
+            <span>03 / PARTS</span>
+
+            <h3>Ανταλλακτικά</h3>
+
+            <p>
+              Ενημερωθείτε για ανταλλακτικά,
+              αναλώσιμα και εξαρτήματα Kirby.
+            </p>
+
+            <Link href="/contact">
+              ΕΠΙΚΟΙΝΩΝΙΑ ↗
+            </Link>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      {/* CONTACT CTA */}
+
+      <section className="contact-banner">
+
+        <span className="eyebrow-dark">
+          YOUR KIRBY EXPERIENCE STARTS HERE
+        </span>
+
+        <h2>
+          Γνωρίστε την εμπειρία Kirby.
+        </h2>
+
+        <p>
+          Επικοινωνήστε μαζί μας και προγραμματίστε
+          μια προσωπική παρουσίαση.
+        </p>
+
+        <Link href="/contact" className="button button-dark">
+          ΕΠΙΚΟΙΝΩΝΗΣΤΕ ΜΑΖΙ ΜΑΣ ↗
+        </Link>
+
+      </section>
+
+    </main>
+  );
+}
+
+
+========================================
+FILE: src\app\layout.tsx
+========================================
+SIZE: 966 characters
+import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://kirbyskg.gr"),
+
+  title: {
+    default: "Kirby SKG | Συστήματα Καθαρισμού",
+    template: "%s | Kirby SKG",
+  },
+
+  description:
+    "Ανακαλύψτε τα συστήματα καθαρισμού Kirby, τα εξαρτήματα, τα αναλώσιμα και τις υπηρεσίες τεχνικής υποστήριξης της Kirby SKG στη Θεσσαλονίκη.",
+
+  openGraph: {
+    title: "Kirby SKG | Συστήματα Καθαρισμού",
+    description:
+      "Γνωρίστε την εμπειρία Kirby στη Βόρεια Ελλάδα.",
+    locale: "el_GR",
+    type: "website",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="el">
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+
+========================================
+FILE: src\components\Header.tsx
+========================================
+SIZE: 1083 characters
+import Link from "next/link";
+
+const navigation = [
+  { href: "/", label: "Αρχική" },
+  { href: "/about", label: "Η εταιρεία" },
+  { href: "/products", label: "Προϊόντα" },
+  { href: "/services", label: "Υπηρεσίες" },
+  { href: "/blog", label: "Άρθρα" },
+];
+
+export default function Header() {
+  return (
+    <header className="site-header">
+      <div className="header-inner">
+
+        <Link href="/" className="logo" aria-label="Kirby SKG - Αρχική">
+          <span className="logo-mark">K</span>
+
+          <span className="logo-copy">
+            <strong>
+              KIRBY<span>SKG</span>
+            </strong>
+            <small>ΣΥΣΤΗΜΑΤΑ ΚΑΘΑΡΙΣΜΟΥ</small>
+          </span>
+        </Link>
+
+        <nav className="desktop-nav" aria-label="Κύρια πλοήγηση">
+          {navigation.map((item) => (
+            <Link href={item.href} key={item.href}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link href="/contact" className="header-cta">
+          Κλείστε επίδειξη <span>↗</span>
+        </Link>
+
+      </div>
+    </header>
+  );
+}
+
+
+========================================
+FILE: src\components\Footer.tsx
+========================================
+SIZE: 1705 characters
+import Link from "next/link";
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+
+      <div className="footer-main">
+
+        <div className="footer-brand">
+
+          <Link href="/" className="logo">
+            <span className="logo-mark">K</span>
+
+            <span className="logo-copy">
+              <strong>
+                KIRBY<span>SKG</span>
+              </strong>
+              <small>ΣΥΣΤΗΜΑΤΑ ΚΑΘΑΡΙΣΜΟΥ</small>
+            </span>
+          </Link>
+
+          <p>
+            Η εμπειρία Kirby στη Βόρεια Ελλάδα.
+            Συστήματα καθαρισμού, ανταλλακτικά,
+            αναλώσιμα και εξειδικευμένη τεχνική
+            υποστήριξη.
+          </p>
+
+        </div>
+
+        <div className="footer-column">
+
+          <h3>ΠΕΡΙΗΓΗΣΗ</h3>
+
+          <Link href="/">Αρχική</Link>
+          <Link href="/about">Η εταιρεία</Link>
+          <Link href="/products">Προϊόντα</Link>
+          <Link href="/services">Υπηρεσίες</Link>
+          <Link href="/blog">Άρθρα</Link>
+
+        </div>
+
+        <div className="footer-column">
+
+          <h3>ΕΠΙΚΟΙΝΩΝΙΑ</h3>
+
+          <a href="tel:+302310321798">
+            2310 321798
+          </a>
+
+          <a href="mailto:info@kirbyskg.gr">
+            info@kirbyskg.gr
+          </a>
+
+          <p>
+            Μελά Παύλου 96Α
+            <br />
+            555 35 Πυλαία
+            <br />
+            Θεσσαλονίκη
+          </p>
+
+        </div>
+
+      </div>
+
+      <div className="footer-bottom">
+
+        <span>
+          © 2026 Kirby SKG.
+          Με επιφύλαξη παντός δικαιώματος.
+        </span>
+
+        <Link href="/privacy">
+          Πολιτική απορρήτου
+        </Link>
+
+      </div>
+
+    </footer>
+  );
+}
+
+
+
+========================================
+FILE: src\app\products\page.tsx
+========================================
+SIZE: 3549 characters
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { products, categories } from "../../data/products";
+
+export const metadata: Metadata = {
+  title: "Προϊόντα Kirby | Kirby SKG",
+  description:
+    "Ανακαλύψτε τα συστήματα καθαρισμού Kirby, τα εξαρτήματα και τα αναλώσιμα. Επικοινωνήστε με την Kirby SKG στη Θεσσαλονίκη.",
+};
+
+export default function ProductsPage() {
+  return (
+    <main className="catalog-page">
+      <section className="catalog-hero">
+        <div className="catalog-hero-inner">
+          <span className="eyebrow">KIRBY SKG / PRODUCT COLLECTION</span>
+          <h1>
+            Ανακαλύψτε
+            <br />
+            <em>τον κόσμο Kirby.</em>
+          </h1>
+          <p>
+            Συστήματα καθαρισμού, εξαρτήματα και προϊόντα φροντίδας
+            για τις ανάγκες του σύγχρονου σπιτιού.
+          </p>
+          <a href="#product-catalog" className="button button-gold">
+            ΕΞΕΡΕΥΝΗΣΤΕ ΤΑ ΠΡΟΪΟΝΤΑ ↓
+          </a>
+        </div>
+      </section>
+
+      <section id="product-catalog" className="catalog-section">
+        <div className="catalog-heading">
+          <div>
+            <span className="eyebrow-dark">THE KIRBY COLLECTION</span>
+            <h2>Η συλλογή μας.</h2>
+          </div>
+          <p>
+            Ενημερωθείτε για τα προϊόντα και ζητήστε προσωπική
+            καθοδήγηση για την επιλογή του κατάλληλου συστήματος.
+          </p>
+        </div>
+
+        <div className="catalog-filters">
+          {categories.map((category, index) => (
+            <a
+              key={category.id}
+              href={index === 0 ? "#product-catalog" : "#product-catalog"}
+              className={index === 0 ? "catalog-filter active" : "catalog-filter"}
+            >
+              {category.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="catalog-grid">
+          {products.map((product) => (
+            <article className="catalog-card" key={product.slug}>
+              <Link
+                href={`/products/${product.slug}`}
+                className="catalog-image"
+                aria-label={`Προβολή ${product.name}`}
+              >
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  className="catalog-product-image"
+                />
+                <span className="catalog-image-label">KIRBY ORIGINAL</span>
+              </Link>
+
+              <div className="catalog-card-content">
+                <span className="product-category">
+                  {product.categoryLabel}
+                </span>
+                <h3>{product.name}</h3>
+                <p>{product.subtitle}</p>
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="card-link"
+                >
+                  ΑΝΑΛΥΤΙΚΗ ΠΑΡΟΥΣΙΑΣΗ <span>↗</span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="catalog-note">
+          <span>ΠΡΟΣΩΠΙΚΗ ΕΞΥΠΗΡΕΤΗΣΗ</span>
+          <p>
+            Για πληροφορίες σχετικά με τη διαθεσιμότητα,
+            τις εκδόσεις και τη συμβατότητα των προϊόντων,
+            επικοινωνήστε με την ομάδα της Kirby SKG.
+          </p>
+          <Link href="/contact" className="button button-gold">
+            ΕΠΙΚΟΙΝΩΝΗΣΤΕ ΜΑΖΙ ΜΑΣ ↗
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+
+========================================
+FILE: src\app\contact\page.tsx
+========================================
+SIZE: 12411 characters
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Î•Ï€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î¯Î± | Kirby SKG",
+  description:
+    "Î•Ï€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î®ÏƒÏ„Îµ Î¼Îµ Ï„Î·Î½ Kirby SKG ÏƒÏ„Î· Î˜ÎµÏƒÏƒÎ±Î»Î¿Î½Î¯ÎºÎ· Î³Î¹Î± Ï€ÏÎ¿ÏŠÏŒÎ½Ï„Î± Kirby, Ï€ÏÎ¿ÏƒÏ‰Ï€Î¹ÎºÎ­Ï‚ ÎµÏ€Î¹Î´ÎµÎ¯Î¾ÎµÎ¹Ï‚, Î±Î½Ï„Î±Î»Î»Î±ÎºÏ„Î¹ÎºÎ¬ ÎºÎ±Î¹ Ï„ÎµÏ‡Î½Î¹ÎºÎ® Ï…Ï€Î¿ÏƒÏ„Î®ÏÎ¹Î¾Î·.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Î•Ï€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î¯Î± | Kirby SKG",
+    description:
+      "Î•Î¯Î¼Î±ÏƒÏ„Îµ ÏƒÏ„Î· Î´Î¹Î¬Î¸ÎµÏƒÎ® ÏƒÎ±Ï‚ Î³Î¹Î± Ï€Î»Î·ÏÎ¿Ï†Î¿ÏÎ¯ÎµÏ‚ ÎºÎ±Î¹ ÎµÎ¾Ï…Ï€Î·ÏÎ­Ï„Î·ÏƒÎ·.",
+    locale: "el_GR",
+    type: "website",
+  },
+};
+
+export default function ContactPage() {
+  return (
+    <main className="min-h-screen bg-white text-[#202321]">
+
+      {/* HERO */}
+      <section className="bg-[#17241f] px-6 py-24 text-white md:py-32">
+        <div className="mx-auto max-w-7xl">
+
+          <span className="text-xs font-semibold tracking-[0.3em] text-[#c5a66b]">
+            KIRBY SKG / CONTACT
+          </span>
+
+          <h1 className="mt-8 max-w-4xl text-5xl font-semibold leading-tight md:text-7xl">
+            Î‘Ï‚ Î¾ÎµÎºÎ¹Î½Î®ÏƒÎ¿Ï…Î¼Îµ
+            <br />
+            <span className="font-light italic text-[#d3b982]">
+              Î¼Î¹Î± ÎµÏ€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î¯Î±.
+            </span>
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-white/70">
+            ÎˆÏ‡ÎµÏ„Îµ ÎºÎ¬Ï€Î¿Î¹Î± ÎµÏÏŽÏ„Î·ÏƒÎ· Î³Î¹Î± Ï„Î± Ï€ÏÎ¿ÏŠÏŒÎ½Ï„Î± Kirby;
+            Î˜Î­Î»ÎµÏ„Îµ Î½Î± Ï€ÏÎ¿Î³ÏÎ±Î¼Î¼Î±Ï„Î¯ÏƒÎµÏ„Îµ Î¼Î¹Î± Ï€ÏÎ¿ÏƒÏ‰Ï€Î¹ÎºÎ® ÎµÏ€Î¯Î´ÎµÎ¹Î¾Î·;
+            Î•Î¯Î¼Î±ÏƒÏ„Îµ ÎµÎ´ÏŽ Î³Î¹Î± Î½Î± ÏƒÎ±Ï‚ Î²Î¿Î·Î¸Î®ÏƒÎ¿Ï…Î¼Îµ.
+          </p>
+
+        </div>
+      </section>
+
+      {/* CONTACT CONTENT */}
+      <section className="px-6 py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+
+          {/* CONTACT INFORMATION */}
+          <div>
+
+            <span className="text-xs font-semibold tracking-[0.25em] text-[#a88a51]">
+              GET IN TOUCH
+            </span>
+
+            <h2 className="mt-5 text-4xl font-semibold">
+              Î•Ï€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î®ÏƒÏ„Îµ Î¼Î±Î¶Î¯ Î¼Î±Ï‚.
+            </h2>
+
+            <p className="mt-6 leading-8 text-[#6b716d]">
+              Î— Î¿Î¼Î¬Î´Î± Ï„Î·Ï‚ Kirby SKG Î²ÏÎ¯ÏƒÎºÎµÏ„Î±Î¹ ÏƒÏ„Î· Î´Î¹Î¬Î¸ÎµÏƒÎ® ÏƒÎ±Ï‚
+              Î³Î¹Î± Ï€Î»Î·ÏÎ¿Ï†Î¿ÏÎ¯ÎµÏ‚ ÏƒÏ‡ÎµÏ„Î¹ÎºÎ¬ Î¼Îµ Ï„Î± ÏƒÏ…ÏƒÏ„Î®Î¼Î±Ï„Î± ÎºÎ±Î¸Î±ÏÎ¹ÏƒÎ¼Î¿Ï,
+              Ï„Î± Î±Î½Ï„Î±Î»Î»Î±ÎºÏ„Î¹ÎºÎ¬, Ï„Î± Î±Î½Î±Î»ÏŽÏƒÎ¹Î¼Î± ÎºÎ±Î¹ Ï„Î¹Ï‚ Ï…Ï€Î·ÏÎµÏƒÎ¯ÎµÏ‚ Î¼Î±Ï‚.
+            </p>
+
+            <div className="mt-12 space-y-9">
+
+              <div className="flex gap-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f5f4ef] text-xl text-[#a88a51]">
+                  â˜Ž
+                </div>
+
+                <div>
+                  <h3 className="font-semibold">Î¤Î·Î»Î­Ï†Ï‰Î½Î¿</h3>
+
+                  <a
+                    href="tel:+302310321798"
+                    className="mt-2 inline-block text-[#747b76] transition hover:text-[#a88a51]"
+                  >
+                    2310 321798
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex gap-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f5f4ef] text-xl text-[#a88a51]">
+                  @
+                </div>
+
+                <div>
+                  <h3 className="font-semibold">Email</h3>
+
+                  <a
+                    href="mailto:info@kirbyskg.gr"
+                    className="mt-2 inline-block text-[#747b76] transition hover:text-[#a88a51]"
+                  >
+                    info@kirbyskg.gr
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex gap-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f5f4ef] text-xl text-[#a88a51]">
+                  âŒ–
+                </div>
+
+                <div>
+                  <h3 className="font-semibold">Î”Î¹ÎµÏÎ¸Ï…Î½ÏƒÎ·</h3>
+
+                  <p className="mt-2 leading-7 text-[#747b76]">
+                    ÎœÎµÎ»Î¬ Î Î±ÏÎ»Î¿Ï… 96Î‘
+                    <br />
+                    555 35 Î Ï…Î»Î±Î¯Î±, Î˜ÎµÏƒÏƒÎ±Î»Î¿Î½Î¯ÎºÎ·
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <div className="mt-14 border-l-2 border-[#c5a66b] bg-[#f5f4ef] p-6">
+              <h3 className="font-semibold">
+                Î§ÏÎµÎ¹Î¬Î¶ÎµÏƒÏ„Îµ Î¬Î¼ÎµÏƒÎ· ÎµÎ½Î·Î¼Î­ÏÏ‰ÏƒÎ·;
+              </h3>
+
+              <p className="mt-3 text-sm leading-7 text-[#747b76]">
+                ÎšÎ±Î»Î­ÏƒÏ„Îµ Î¼Î±Ï‚ Î³Î¹Î± Î½Î± ÏƒÏ…Î¶Î·Ï„Î®ÏƒÎ¿Ï…Î¼Îµ Ï„Î¿ Î±Î¯Ï„Î·Î¼Î¬ ÏƒÎ±Ï‚.
+              </p>
+
+              <a
+                href="tel:+302310321798"
+                className="mt-4 inline-block text-sm font-semibold text-[#a88a51]"
+              >
+                ÎšÎ‘Î›Î•Î£Î¤Î• Î¤Î©Î¡Î‘ â†—
+              </a>
+            </div>
+
+          </div>
+
+          {/* CONTACT FORM */}
+          <div className="border border-[#e9e7df] bg-white p-7 shadow-sm md:p-12">
+
+            <span className="text-xs font-semibold tracking-[0.25em] text-[#a88a51]">
+              SEND AN ENQUIRY
+            </span>
+
+            <h2 className="mt-5 text-3xl font-semibold">
+              Î£Ï„ÎµÎ¯Î»Ï„Îµ Î¼Î±Ï‚ Ï„Î¿ Î¼Î®Î½Ï…Î¼Î¬ ÏƒÎ±Ï‚.
+            </h2>
+
+            <p className="mt-4 text-sm leading-7 text-[#747b76]">
+              Î£Ï…Î¼Ï€Î»Î·ÏÏŽÏƒÏ„Îµ Ï„Î± ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Î± ÏƒÎ±Ï‚ ÎºÎ±Î¹ Ï€ÎµÏÎ¹Î³ÏÎ¬ÏˆÏ„Îµ
+              Ï€ÏŽÏ‚ Î¼Ï€Î¿ÏÎ¿ÏÎ¼Îµ Î½Î± ÏƒÎ±Ï‚ ÎµÎ¾Ï…Ï€Î·ÏÎµÏ„Î®ÏƒÎ¿Ï…Î¼Îµ.
+            </p>
+
+            <form
+              action="mailto:info@kirbyskg.gr"
+              method="post"
+              encType="text/plain"
+              className="mt-10 space-y-7"
+            >
+
+              <div className="grid gap-6 md:grid-cols-2">
+
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="mb-2 block text-sm font-semibold"
+                  >
+                    ÎŸÎ½Î¿Î¼Î±Ï„ÎµÏ€ÏŽÎ½Ï…Î¼Î¿ *
+                  </label>
+
+                  <input
+                    id="name"
+                    name="ÎŸÎ½Î¿Î¼Î±Ï„ÎµÏ€ÏŽÎ½Ï…Î¼Î¿"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    maxLength={100}
+                    placeholder="Î¤Î¿ Î¿Î½Î¿Î¼Î±Ï„ÎµÏ€ÏŽÎ½Ï…Î¼ÏŒ ÏƒÎ±Ï‚"
+                    className="w-full border border-[#deded8] bg-[#fafaf8] px-4 py-4 text-sm outline-none transition focus:border-[#c5a66b]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="mb-2 block text-sm font-semibold"
+                  >
+                    Email *
+                  </label>
+
+                  <input
+                    id="email"
+                    name="Email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={254}
+                    placeholder="name@example.com"
+                    className="w-full border border-[#deded8] bg-[#fafaf8] px-4 py-4 text-sm outline-none transition focus:border-[#c5a66b]"
+                  />
+                </div>
+
+              </div>
+
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="mb-2 block text-sm font-semibold"
+                >
+                  Î¤Î·Î»Î­Ï†Ï‰Î½Î¿
+                </label>
+
+                <input
+                  id="phone"
+                  name="Î¤Î·Î»Î­Ï†Ï‰Î½Î¿"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={30}
+                  placeholder="Î¤Î¿ Ï„Î·Î»Î­Ï†Ï‰Î½ÏŒ ÏƒÎ±Ï‚"
+                  className="w-full border border-[#deded8] bg-[#fafaf8] px-4 py-4 text-sm outline-none transition focus:border-[#c5a66b]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="subject"
+                  className="mb-2 block text-sm font-semibold"
+                >
+                  Î˜Î­Î¼Î± ÎµÏ€Î¹ÎºÎ¿Î¹Î½Ï‰Î½Î¯Î±Ï‚ *
+                </label>
+
+                <select
+                  id="subject"
+                  name="Î˜Î­Î¼Î±"
+                  required
+                  defaultValue=""
+                  className="w-full border border-[#deded8] bg-[#fafaf8] px-4 py-4 text-sm outline-none transition focus:border-[#c5a66b]"
+                >
+                  <option value="" disabled>
+                    Î•Ï€Î¹Î»Î­Î¾Ï„Îµ Î¸Î­Î¼Î±
+                  </option>
+
+                  <option value="Î ÏÎ¿ÏƒÏ‰Ï€Î¹ÎºÎ® ÎµÏ€Î¯Î´ÎµÎ¹Î¾Î·">
+                    Î ÏÎ¿ÏƒÏ‰Ï€Î¹ÎºÎ® ÎµÏ€Î¯Î´ÎµÎ¹Î¾Î·
+                  </option>
+
+                  <option value="Î Î»Î·ÏÎ¿Ï†Î¿ÏÎ¯ÎµÏ‚ Ï€ÏÎ¿ÏŠÏŒÎ½Ï„Ï‰Î½">
+                    Î Î»Î·ÏÎ¿Ï†Î¿ÏÎ¯ÎµÏ‚ Ï€ÏÎ¿ÏŠÏŒÎ½Ï„Ï‰Î½
+                  </option>
+
+                  <option value="Î‘Î½Ï„Î±Î»Î»Î±ÎºÏ„Î¹ÎºÎ¬">
+                    Î‘Î½Ï„Î±Î»Î»Î±ÎºÏ„Î¹ÎºÎ¬
+                  </option>
+
+                  <option value="Î‘Î½Î±Î»ÏŽÏƒÎ¹Î¼Î± ÎºÎ±Î¹ ÎµÎ¾Î±ÏÏ„Î®Î¼Î±Ï„Î±">
+                    Î‘Î½Î±Î»ÏŽÏƒÎ¹Î¼Î± ÎºÎ±Î¹ ÎµÎ¾Î±ÏÏ„Î®Î¼Î±Ï„Î±
+                  </option>
+
+                  <option value="Î¤ÎµÏ‡Î½Î¹ÎºÎ® Ï…Ï€Î¿ÏƒÏ„Î®ÏÎ¹Î¾Î·">
+                    Î¤ÎµÏ‡Î½Î¹ÎºÎ® Ï…Ï€Î¿ÏƒÏ„Î®ÏÎ¹Î¾Î·
+                  </option>
+
+                  <option value="Î†Î»Î»Î¿">
+                    Î†Î»Î»Î¿
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-2 block text-sm font-semibold"
+                >
+                  Î¤Î¿ Î¼Î®Î½Ï…Î¼Î¬ ÏƒÎ±Ï‚ *
+                </label>
+
+                <textarea
+                  id="message"
+                  name="ÎœÎ®Î½Ï…Î¼Î±"
+                  required
+                  minLength={10}
+                  maxLength={3000}
+                  rows={6}
+                  placeholder="Î ÏŽÏ‚ Î¼Ï€Î¿ÏÎ¿ÏÎ¼Îµ Î½Î± ÏƒÎ±Ï‚ Î²Î¿Î·Î¸Î®ÏƒÎ¿Ï…Î¼Îµ;"
+                  className="w-full resize-y border border-[#deded8] bg-[#fafaf8] px-4 py-4 text-sm outline-none transition focus:border-[#c5a66b]"
+                />
+              </div>
+
+              <p className="text-xs leading-6 text-[#747b76]">
+                Î¤Î± ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Î± ÏƒÎ±Ï‚ Î¸Î± Ï‡ÏÎ·ÏƒÎ¹Î¼Î¿Ï€Î¿Î¹Î·Î¸Î¿ÏÎ½ Î³Î¹Î± Ï„Î·Î½
+                ÎµÎ¾Ï…Ï€Î·ÏÎ­Ï„Î·ÏƒÎ· Ï„Î¿Ï… Î±Î¹Ï„Î®Î¼Î±Ï„ÏŒÏ‚ ÏƒÎ±Ï‚. ÎœÎ·Î½ ÏƒÏ…Î¼Ï€ÎµÏÎ¹Î»Î¬Î²ÎµÏ„Îµ
+                ÎµÏ…Î±Î¯ÏƒÎ¸Î·Ï„Î± Ï€ÏÎ¿ÏƒÏ‰Ï€Î¹ÎºÎ¬ Î´ÎµÎ´Î¿Î¼Î­Î½Î±.
+              </p>
+
+              <div className="flex items-start gap-3">
+                <input
+                  id="consent"
+                  name="Î£Ï…Î³ÎºÎ±Ï„Î¬Î¸ÎµÏƒÎ·"
+                  type="checkbox"
+                  required
+                  className="mt-1 h-4 w-4 accent-[#a88a51]"
+                />
+
+                <label
+                  htmlFor="consent"
+                  className="text-sm leading-6 text-[#626963]"
+                >
+                  ÎˆÏ‡Ï‰ Î´Î¹Î±Î²Î¬ÏƒÎµÎ¹ Ï„Î·Î½{" "}
+                  <Link
+                    href="/privacy"
+                    className="font-semibold text-[#a88a51] underline"
+                  >
+                    Î Î¿Î»Î¹Ï„Î¹ÎºÎ® Î‘Ï€Î¿ÏÏÎ®Ï„Î¿Ï…
+                  </Link>{" "}
+                  ÎºÎ±Î¹ ÏƒÏ…Î¼Ï†Ï‰Î½ÏŽ Î¼Îµ Ï„Î·Î½ ÎµÏ€ÎµÎ¾ÎµÏÎ³Î±ÏƒÎ¯Î± Ï„Ï‰Î½ ÏƒÏ„Î¿Î¹Ï‡ÎµÎ¯Ï‰Î½
+                  Î¼Î¿Ï… Î³Î¹Î± Ï„Î·Î½ Î±Ï€Î¬Î½Ï„Î·ÏƒÎ· ÏƒÏ„Î¿ Î±Î¯Ï„Î·Î¼Î¬ Î¼Î¿Ï….
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#17241f] px-8 py-5 text-sm font-semibold tracking-[0.15em] text-white transition hover:bg-[#c5a66b] hover:text-[#17241f]"
+              >
+                Î‘Î ÎŸÎ£Î¤ÎŸÎ›Î— ÎœÎ—ÎÎ¥ÎœÎ‘Î¤ÎŸÎ£ â†—
+              </button>
+
+              <p className="text-xs leading-6 text-[#999e99]">
+                Î— Î±Ï€Î¿ÏƒÏ„Î¿Î»Î® Ï€ÏÎ±Î³Î¼Î±Ï„Î¿Ï€Î¿Î¹ÎµÎ¯Ï„Î±Î¹ Î¼Î­ÏƒÏ‰ Ï„Î¿Ï…
+                Ï€ÏÎ¿Î³ÏÎ¬Î¼Î¼Î±Ï„Î¿Ï‚ email Ï„Î·Ï‚ ÏƒÏ…ÏƒÎºÎµÏ…Î®Ï‚ ÏƒÎ±Ï‚.
+              </p>
+
+            </form>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  );
+}
